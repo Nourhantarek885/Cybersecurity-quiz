@@ -204,7 +204,7 @@ restartButton.addEventListener("click", () => {
     scoreElement.textContent = "Score: 0";
 
     restartButton.style.display = "none";
-
+    
     showQuestion();
 });
 
