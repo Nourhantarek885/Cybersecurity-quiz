@@ -1,5 +1,6 @@
 const questions = [
     {
+        level: "Easy",
         question: "What does VPN stand for?",
         answers: [
             "Virtual Private Network",
@@ -9,67 +10,33 @@ const questions = [
         ],
         correct: 0
     },
+
     {
-        question: "What does HTTPS provide?",
-        answers: [
-            "Encrypted communication",
-            "Faster internet",
-            "More storage",
-            "Free Wi-Fi"
-        ],
-        correct: 0
-    },
-    {
+        level: "Easy",
         question: "What is phishing?",
         answers: [
             "A type of cyber attack",
             "A programming language",
-            "A computer game",
-            "An antivirus"
+            "An antivirus",
+            "A network cable"
         ],
         correct: 0
     },
+
     {
-        question: "What does malware mean?",
-        answers: [
-            "Malicious software",
-            "Network hardware",
-            "A secure password",
-            "Cloud storage"
-        ],
-        correct: 0
-    },
-    {
-        question: "Which one is a strong password?",
+        level: "Easy",
+        question: "Which is a strong password?",
         answers: [
             "123456",
             "password",
-            "Nora2008",
+            "hello123",
             "T!9#kL2@pQ7"
         ],
         correct: 3
     },
+
     {
-        question: "What does firewall help protect?",
-        answers: [
-            "A computer or network",
-            "A keyboard only",
-            "A monitor only",
-            "A printer only"
-        ],
-        correct: 0
-    },
-    {
-        question: "What is encryption?",
-        answers: [
-            "Protecting data by converting it into a coded form",
-            "Deleting files",
-            "Increasing internet speed",
-            "Installing games"
-        ],
-        correct: 0
-    },
-    {
+        level: "Medium",
         question: "What does 2FA mean?",
         answers: [
             "Two-Factor Authentication",
@@ -79,23 +46,63 @@ const questions = [
         ],
         correct: 0
     },
+
     {
-        question: "Which is an example of sensitive information?",
+        level: "Medium",
+        question: "What does HTTPS provide?",
         answers: [
-            "A public website",
-            "A password",
-            "A weather forecast",
-            "A game title"
+            "Encrypted communication",
+            "Faster internet",
+            "More storage",
+            "Free Wi-Fi"
         ],
-        correct: 1
+        correct: 0
     },
+
     {
-        question: "What is cybersecurity?",
+        level: "Medium",
+        question: "What does a firewall help protect?",
         answers: [
-            "Protecting systems, networks and data",
-            "Creating video games",
-            "Designing websites only",
-            "Repairing keyboards"
+            "A computer or network",
+            "A keyboard only",
+            "A monitor only",
+            "A printer only"
+        ],
+        correct: 0
+    },
+
+    {
+        level: "Hard",
+        question: "What does XSS stand for?",
+        answers: [
+            "Cross-Site Scripting",
+            "Extra Secure System",
+            "Cross Security Server",
+            "XML Secure Script"
+        ],
+        correct: 0
+    },
+
+    {
+        level: "Hard",
+        question: "What is SQL Injection?",
+        answers: [
+            "A database-related attack",
+            "A type of firewall",
+            "An encryption algorithm",
+            "A password manager"
+        ],
+        correct: 0
+    },
+
+    {
+        level: "Hard",
+        question: "What does the CIA Triad represent?",
+        answers: [
+            "Confidentiality, Integrity, Availability",
+            "Control, Internet, Access",
+            "Cybersecurity, Identity, Authentication",
+            "Confidentiality, Internet, Authorization"
         ],
         correct: 0
     }
@@ -114,7 +121,8 @@ function showQuestion() {
 
     const question = questions[currentQuestion];
 
-    questionElement.textContent = question.question;
+    questionElement.textContent =
+        "[" + question.level + "] " + question.question;
 
     answersElement.innerHTML = "";
 
@@ -145,11 +153,17 @@ function checkAnswer(selectedAnswer) {
     });
 
     if (selectedAnswer === correctAnswer) {
+
         score++;
+
         scoreElement.textContent = "Score: " + score;
+
         buttons[selectedAnswer].style.backgroundColor = "#4CAF50";
+
     } else {
+
         buttons[selectedAnswer].style.backgroundColor = "#f44336";
+
         buttons[correctAnswer].style.backgroundColor = "#4CAF50";
     }
 
@@ -169,8 +183,7 @@ nextButton.addEventListener("click", () => {
 
 function showFinalScore() {
 
-    questionElement.textContent =
-        "🎉 Quiz Finished!";
+    questionElement.textContent = "🎉 Quiz Finished!";
 
     answersElement.innerHTML =
         "<h2>Your final score is " +
@@ -197,4 +210,4 @@ restartButton.addEventListener("click", () => {
 
 restartButton.style.display = "none";
 
-showQuestion(); 
+showQuestion();
